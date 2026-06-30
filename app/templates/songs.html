@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список песен</title>
+    <link rel="stylesheet" href="{% static 'songs.css' %}">
+</head>
+<body>
+    <div class="header">
+        <h2>MusicRate</h2>
+        <div class="right">
+            <a href="{% url 'create_song' %}" class="btn-link">+ Добавить песню</a>
+            <form method="POST" action="{% url 'logout' %}" style="margin:0; display:inline;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Популярные треки</h1>
+        <div class="songs">
+            {% for song in songs %}
+            <div class="song-card">
+                <a href="{% url 'song_detail' song.id %}" class="card-link">
+                    <div class="cover">
+                        {% if song.song_cover %}
+                            <img src="{{ song.song_cover.url }}" alt="cover">
+                        {% else %}
+                            <div class="no-cover">No image</div>
+                        {% endif %}
+                    </div>
+                    <div class="info">
+                        <h2>{{ song.song_name }}</h2>
+                        <p>Исполнитель: {{ song.song_artist }}</p>
+                        <div class="meta">
+                            <span>Жанр: {{ song.song_genre }}</span>
+                            <span>Год: {{ song.creation_date.year }}</span>
+                            <span>Голосов: {{ song.votes_count }}</span>
+                        </div>
+                        {% if song.my_rating %}
+                            <div class="user-rating">Твоя оценка: {{ song.my_rating }}</div>
+                        {% endif %}
+                    </div>
+                </a>
+                
+                <div class="rating-block">
+                    <div class="rating-stats">
+                        <div class="score">{{ song.avg_rating|default:"0" }}</div>
+                        <div class="max">/10</div>
+                    </div>
+                    
+                    {% if not song.my_rating %}
+                    <form method="POST" action="{% url 'rate_song' song.id %}" class="rate-form">
+                        {% csrf_token %}
+                        <select name="rating" class="rate-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <button type="submit" class="rate-btn">Оценить</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

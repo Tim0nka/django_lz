@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ song.song_name }}</title>
+    <link rel="stylesheet" href="{% static 'songs.css' %}">
+</head>
+<body>
+    <div class="header">
+        <h2>MusicRate</h2>
+        <div class="right">
+            <a href="{% url 'songs' %}" class="btn-link">← Назад</a>
+            <form method="POST" action="{% url 'logout' %}" style="margin:0; display:inline;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="song-detail-card">
+            <div class="left-block">
+                {% if song.song_cover %}
+                    <img src="{{ song.song_cover.url }}" alt="cover" class="cover">
+                {% else %}
+                    <div class="no-cover">No image</div>
+                {% endif %}
+            </div>
+            
+            <div class="detail-info">
+                <h1>{{ song.song_name }}</h1>
+                <p><strong>Исполнитель:</strong> {{ song.song_artist }}</p>
+                <p><strong>Жанр:</strong> {{ song.song_genre }}</p>
+                <p><strong>Год:</strong> {{ song.creation_date|date:"Y" }}</p>
+                <p><strong>Рейтинг:</strong> {{ avg_rating|default:"0" }}/10 (Голосов: {{ votes_count|default:"0" }})</p>
+                
+                {% if my_rating %}
+                    <div class="user-rating" style="font-size: 16px; margin-top: 10px;">
+                        Твоя оценка: {{ my_rating }}
+                    </div>
+                {% else %}
+                    <form method="POST" action="{% url 'rate_song' song.id %}" class="rate-form" style="margin-top: 15px;">
+                        {% csrf_token %}
+                        <select name="rating" class="rate-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <button type="submit" class="rate-btn">Оценить</button>
+                    </form>
+                {% endif %}
+
+                <div class="lyrics">
+                    <h3>Текст песни</h3>
+                    <pre>{{ song.song_lyrics }}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

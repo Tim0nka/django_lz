@@ -1,0 +1,48 @@
+body {
+    margin: 0; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #0f0f1a;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 0, 118, 0.08) 0%, transparent 50%);
+    color: #ffffff;
+}
+
+.auth-container {
+    width: 380px; padding: 40px;
+    background: rgba(30, 30, 48, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+h1 {
+    margin-bottom: 25px; font-size: 26px; font-weight: 800;
+    background: linear-gradient(90deg, #ff0076, #590fb7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+form { text-align: left; }
+form p { margin-bottom: 15px; }
+form label { display: block; margin-bottom: 6px; font-size: 14px; color: #a0a0b8; }
+
+input {
+    width: 100%; padding: 12px 15px; margin-top: 5px;
+    background: #1a1a2e; border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px; box-sizing: border-box; color: #ffffff; font-size: 15px;
+    transition: border-color 0.2s;
+}
+input:focus { outline: none; border-color: #ff0076; box-shadow: 0 0 0 3px rgba(255, 0, 118, 0.15); }
+
+button {
+    width: 100%; padding: 12px;
+    background: linear-gradient(90deg, #ff0076, #590fb7);
+    color: white; border: none; border-radius: 10px;
+    cursor: pointer; margin-top: 15px; font-size: 16px; font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 0, 118, 0.3); }
+
+.auth-link { margin-top: 20px; display: block; font-size: 14px; color: #a0a0b8; text-decoration: none; }
+.auth-link:hover { color: #ff0076; }
